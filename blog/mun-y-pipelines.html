@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lo que organizar una conferencia de la ONU me enseñó sobre pipelines de datos</title>
+<meta name="claude:search" content="Entrada de blog sobre ingeniería de datos que explica ETL, ELT, orquestación con grafos de dependencias, calidad de datos e idempotencia mediante la analogía de organizar un Modelo de Naciones Unidas. Diseño de lectura limpio en blanco con acentos amarillos.">
+<meta name="description" content="ETL, orquestación, calidad de datos e idempotencia explicados a través de la organización de un Modelo de Naciones Unidas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#4a5560,#a7b1bb);--line:light-dark(#e3e7eb,#2a323a);--band:light-dark(#f4f6f8,#171d23);--y:#ffd84a;--yi:#101418;--slate:light-dark(#3d4b59,#8fa3b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+nav{border-bottom:1px solid var(--line)}
+nav div{max-width:760px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}
+nav a{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header{background:var(--y);color:var(--yi)}
+header div,article{max-width:760px;margin:0 auto;padding:0 20px}
+header div{padding-block:56px 44px}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08;margin:0 0 16px;font-weight:800}
+header p{margin:0;font-weight:500}
+article{padding-block:40px 64px}
+h2{font-size:clamp(22px,2.8vw,28px);line-height:1.15;margin:1.8em 0 .5em;font-weight:800}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--band)}
+.dag{background:var(--band);border-radius:14px;padding:18px;margin:24px 0}
+.dag svg{width:100%;height:auto;display:block}
+.dag text{font:700 13px Manrope,sans-serif;fill:var(--ink)}
+.dag rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.dag .y{fill:var(--y)}
+.dag .y+text{fill:var(--yi)}
+.dag path{stroke:var(--slate);stroke-width:2;fill:none;marker-end:url(#ar)}
+.dag #ar path{fill:var(--slate);stroke:none}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.key{border-left:4px solid var(--y);background:var(--band);padding:14px 18px;border-radius:0 10px 10px 0;margin:24px 0}
+.end{margin-top:48px;padding-top:24px;border-top:2px solid var(--ink);font-size:15px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div><a href="../index.html">← Francisco Javier Sanz</a><a href="../index.html#blog">Blog</a></div></nav>
+<header><div>
+<h1>Lo que organizar una conferencia de la ONU me enseñó sobre pipelines de datos</h1>
+<p>Francisco Javier Sanz · Diciembre 2026 · 6 min de lectura</p>
+</div></header>
+<article>
+<p>Este año estoy organizando UPMMUN, el Modelo de Naciones Unidas de la Universidad Politécnica de Madrid. A la vez, en el grado empiezo a meterme en la ingeniería de datos. Un día, peleándome con una hoja de cálculo de inscripciones, me di cuenta de que estaba resolviendo los mismos problemas que estudiaba en clase. En este post explico cuatro conceptos clave de la ingeniería de datos usando lo que he aprendido organizando la conferencia.</p>
+
+<h2>1. ETL: extraer, transformar, cargar</h2>
+<p>Las inscripciones nos llegan por un formulario web, por correo de los profesores de los colegios y por las universidades que mandan delegaciones. Cada una viene en un formato distinto: nombres en mayúsculas, países escritos de tres formas diferentes, campos vacíos…</p>
+<p>Antes de asignar a nadie un país o un comité, hacemos lo mismo que un pipeline ETL:</p>
+<ul>
+<li><b>Extraer</b>: reunir los datos de todas las fuentes.</li>
+<li><b>Transformar</b>: normalizar nombres, quitar duplicados, validar emails y unificar los nombres de las universidades.</li>
+<li><b>Cargar</b>: guardar el resultado limpio en la tabla maestra que usa todo el equipo.</li>
+</ul>
+<p>Hoy muchas empresas usan la variante <b>ELT</b>: primero cargan los datos en bruto en un almacén en la nube y los transforman allí, aprovechando la potencia de cálculo del propio almacén. La ventaja es que el dato original se conserva y siempre se puede volver a transformar si cambian las reglas.</p>
+<table>
+<thead><tr><th></th><th>ETL</th><th>ELT</th></tr></thead>
+<tbody>
+<tr><td><b>Dónde se transforma</b></td><td>Antes de cargar, en un sistema intermedio</td><td>Dentro del almacén de destino</td></tr>
+<tr><td><b>Dato en bruto</b></td><td>Normalmente no se guarda</td><td>Se conserva</td></tr>
+<tr><td><b>Encaja con</b></td><td>Sistemas con poca capacidad o datos sensibles que hay que filtrar antes</td><td>Almacenes en la nube escalables</td></tr>
+</tbody>
+</table>
+
+<h2>2. Orquestación: el orden importa</h2>
+<p>No puedes publicar la lista de delegados por comité sin haber asignado los países, y no puedes asignar los países sin tener las inscripciones validadas. Cada tarea depende de otras. En ingeniería de datos esto se representa con un <b>DAG</b> (grafo dirigido acíclico): un mapa de tareas y dependencias sin ciclos. Herramientas como Apache Airflow ejecutan cada tarea solo cuando han terminado las anteriores.</p>
+<figure class="dag">
+<svg viewBox="0 0 640 170" role="img" aria-label="Grafo de dependencias: inscripciones y pagos alimentan la validación, que da paso a la asignación de países y después a las listas por comité y las acreditaciones">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<rect x="10" y="20" width="120" height="40" rx="8"/><text x="70" y="45" text-anchor="middle">Inscripciones</text>
+<rect x="10" y="110" width="120" height="40" rx="8"/><text x="70" y="135" text-anchor="middle">Pagos</text>
+<rect class="y" x="180" y="65" width="110" height="40" rx="8"/><text x="235" y="90" text-anchor="middle">Validar</text>
+<rect x="340" y="65" width="120" height="40" rx="8"/><text x="400" y="90" text-anchor="middle">Asignar países</text>
+<rect x="510" y="20" width="120" height="40" rx="8"/><text x="570" y="45" text-anchor="middle">Listas comités</text>
+<rect x="510" y="110" width="120" height="40" rx="8"/><text x="570" y="135" text-anchor="middle">Acreditaciones</text>
+<path d="M130 40 C155 40,155 80,178 82"/><path d="M130 130 C155 130,155 90,178 88"/>
+<path d="M290 85 L338 85"/>
+<path d="M460 80 C485 80,485 40,508 40"/><path d="M460 90 C485 90,485 130,508 130"/>
+</svg>
+<figcaption>Las tareas del congreso como un DAG. Si la validación falla, nada de lo que depende de ella se ejecuta.</figcaption>
+</figure>
+<p>Lo más útil del DAG es lo que pasa cuando algo falla. Si un colegio cambia su número de delegados a última hora, sé exactamente qué tareas hay que repetir y cuáles no.</p>
+
+<h2>3. Calidad de datos: basura entra, basura sale</h2>
+<p>Basta con que un email tenga un espacio al final para que una delegada no reciba su acreditación. Un detalle mínimo con consecuencias reales. En un pipeline de datos esto se previene con <b>tests de calidad</b>: reglas automáticas que comprueban, por ejemplo, que no haya valores nulos en campos obligatorios, que no se repitan identificadores o que los valores estén dentro de un rango esperado. Herramientas como dbt o Great Expectations permiten escribir estas reglas y parar el pipeline si no se cumplen.</p>
+<div class="key">Es mejor que un pipeline falle de forma ruidosa a que produzca en silencio un resultado incorrecto.</div>
+
+<h2>4. Idempotencia: poder repetir sin miedo</h2>
+<p>Si envío dos veces el correo de bienvenida, los delegados reciben un duplicado y quedamos mal. En datos pasa lo mismo: si un proceso se interrumpe y lo relanzo, no quiero filas duplicadas. Un proceso es <b>idempotente</b> cuando ejecutarlo una o varias veces produce el mismo resultado. En la práctica se consigue, por ejemplo, sobrescribiendo una partición completa en vez de añadir filas, o usando claves únicas para hacer <i>upserts</i>.</p>
+
+<h2>Conclusión</h2>
+<p>La ingeniería de datos no va solo de herramientas. Va de diseñar procesos fiables por los que la información fluya limpia, en orden y sin sorpresas, igual que cuando organizas un evento con cientos de personas. Y en los dos casos hay una habilidad que lo cambia todo: saber explicar a los demás qué está pasando y por qué.</p>
+
+<p class="end">¿Tienes alguna analogía mejor o crees que me he dejado algo? Escríbeme a <a href="mailto:javiisanzzz@gmail.com">javiisanzzz@gmail.com</a> (javiisanzzz@gmail.com) o por LinkedIn.<br><a href="../index.html">← Volver a la página principal</a></p>
+</article>
+</body>
+</html>

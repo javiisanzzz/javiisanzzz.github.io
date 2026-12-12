@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Francisco Javier Sanz · Ingeniería de Datos</title>
+<meta name="claude:search" content="Sitio web personal de un estudiante de ingeniería de sistemas de datos y telecomunicación. Incluye presentación, CV infográfico con línea temporal y gráfico de nivel de inglés, vídeo CV, blog y contacto. Diseño limpio en blanco y amarillo con una ilustración de un pipeline de datos.">
+<meta name="description" content="Francisco Javier Sanz Gutiérrez, estudiante del Doble Grado en Ingeniería de Sistemas de Datos y Telecomunicación (UPM). Datos, comunicación y liderazgo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#4a5560,#a7b1bb);--line:light-dark(#e3e7eb,#2a323a);--band:light-dark(#f4f6f8,#171d23);--y:#ffd84a;--yi:#101418;--slate:light-dark(#3d4b59,#8fa3b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800}
+h2{font-size:clamp(28px,4vw,42px)}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,96px) 0}
+.lead{font-size:18px;color:var(--soft);max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-weight:800;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo b{background:var(--y);color:var(--yi);width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-size:15px}
+.links{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;white-space:nowrap}
+.links a:hover,.links a:focus-visible{background:var(--band)}
+@media(max-width:760px){.logo span{display:none}.links a{padding:10px 8px;font-size:14px}}
+</style>
+<nav><div class="w">
+<a class="logo" href="#inicio"><b>FJ</b><span>Francisco Javier Sanz</span></a>
+<div class="links">
+<a href="#sobre-mi">Sobre mí</a><a href="#trayectoria">Trayectoria</a><a href="#datos">En datos</a><a href="#video">Vídeo CV</a><a href="#blog">Blog</a><a href="#contacto">Contacto</a>
+</div></div></nav>
+
+<style>
+.hero{padding:clamp(40px,6vw,80px) 0 0;background:var(--bg)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,60px);letter-spacing:-.02em}
+.hero .role{font-size:clamp(18px,2vw,22px);font-weight:700;margin-bottom:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--y);color:var(--yi);border-color:var(--y)}
+.btn:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.art{width:100%;height:auto;display:block}
+.art .node{fill:var(--band);stroke:var(--ink);stroke-width:2}
+.art .core{fill:var(--y);stroke:var(--yi);stroke-width:2}
+.art text{font:700 15px Manrope,sans-serif;fill:var(--ink)}
+.art .core+text,.art .dark{fill:var(--yi)}
+.art .flow{stroke:var(--slate);stroke-width:2.5;fill:none;stroke-dasharray:6 8;animation:f 1.4s linear infinite}
+.art .dot{fill:var(--ink)}
+@keyframes f{to{stroke-dashoffset:-28}}
+.strip{margin-top:clamp(40px,6vw,72px);background:var(--y);color:var(--yi)}
+.strip .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-block:26px}
+.strip b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1.1}
+.strip span{font-size:14px;font-weight:500}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.strip .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero" id="inicio">
+<div class="w">
+<div>
+<p class="role">Estudiante de Ingeniería de Datos · UPM</p>
+<h1>Francisco Javier Sanz Gutiérrez</h1>
+<p class="lead">Convierto datos en decisiones y decisiones en mensajes que cualquiera entiende. Me formo en ingeniería de sistemas de datos y telecomunicación, y lidero equipos que organizan conferencias internacionales.</p>
+<div class="btns">
+<a class="btn p" href="cv/Francisco_Javier_Sanz_CV.pdf" target="_blank" rel="noopener">Descargar CV (PDF)</a>
+<a class="btn" href="#contacto">Contactar</a>
+</div>
+</div>
+<svg class="art" viewBox="0 0 560 380" role="img" aria-label="Ilustración de un pipeline de datos: Python, SQL y Java/C++ alimentan una etapa de transformación que produce decisiones y comunicación">
+<path class="flow" d="M150 70 C 220 70, 220 190, 270 190"/>
+<path class="flow" d="M150 190 L 270 190"/>
+<path class="flow" d="M150 310 C 220 310, 220 190, 270 190"/>
+<path class="flow" d="M410 190 C 450 190, 450 110, 470 110"/>
+<path class="flow" d="M410 190 C 450 190, 450 270, 470 270"/>
+<rect class="node" x="20" y="44" width="130" height="52" rx="12"/><text x="85" y="75" text-anchor="middle">Python</text>
+<rect class="node" x="20" y="164" width="130" height="52" rx="12"/><text x="85" y="195" text-anchor="middle">SQL</text>
+<rect class="node" x="20" y="284" width="130" height="52" rx="12"/><text x="85" y="315" text-anchor="middle">Java · C++</text>
+<rect class="core" x="270" y="140" width="140" height="100" rx="16"/><text class="dark" x="340" y="185" text-anchor="middle">Transformar</text><text class="dark" x="340" y="207" text-anchor="middle" style="font-weight:500;font-size:13px">limpiar · modelar</text>
+<rect class="node" x="470" y="84" width="84" height="52" rx="12"/><text x="512" y="115" text-anchor="middle">Decidir</text>
+<rect class="node" x="470" y="244" width="84" height="52" rx="12"/><text x="512" y="275" text-anchor="middle">Contar</text>
+<circle class="dot" cx="270" cy="190" r="5"/><circle class="dot" cx="410" cy="190" r="5"/>
+</svg>
+</div>
+<div class="strip"><div class="w">
+<div><b>3.º</b><span>curso del Doble Grado</span></div>
+<div><b>C1</b><span>inglés · Cambridge CAE</span></div>
+<div><b>MH</b><span>Matrícula de Honor en Álgebra Lineal</span></div>
+<div><b>4</b><span>lenguajes: Python, SQL, Java y C++</span></div>
+</div></div>
+</header>
+
+<style>
+.about .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.pic{aspect-ratio:4/5;border-radius:20px;background:var(--band);border:2px solid var(--ink);display:grid;place-items:center;position:relative;overflow:hidden}
+.pic span{font-size:clamp(64px,10vw,120px);font-weight:800}
+.pic small{position:absolute;bottom:12px;font-size:13px;color:var(--soft)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.facts div{border-top:2px solid var(--ink);padding-top:12px}
+.facts b{display:block}
+.facts span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.about .w{grid-template-columns:minmax(0,1fr)}.pic{max-width:320px}}
+</style>
+<section class="about" id="sobre-mi"><div class="w">
+<!-- FOTO: guarda tu foto como img/foto.jpg y sustituye el contenido de .pic por <img src="img/foto.jpg" alt="Francisco Javier Sanz"> -->
+<div class="pic"><span>FJ</span><small>Aquí irá tu foto</small></div>
+<div>
+<h2>Sobre mí</h2>
+<p class="lead">Estudio el Doble Grado en Ingeniería de Sistemas de Datos e Ingeniería de Telecomunicación en la Universidad Politécnica de Madrid. Me interesan sobre todo la ingeniería de datos, la ciberseguridad y los puestos técnicos de cara al cliente: entender qué necesita alguien y explicarle con claridad la solución técnica.</p>
+<p>Fuera de las aulas, como Secretario General de UPMMUN 2027, lidero la organización del Modelo de Naciones Unidas de la UPM: coordino equipos, gestiono calendarios exigentes y busco patrocinadores para una conferencia universitaria internacional. También enseño debate y oratoria a estudiantes de secundaria. Me encanta que una idea compleja acabe entendiéndose bien, ya sea un modelo de datos o una resolución de la ONU.</p>
+<p>Cuando desconecto: boxeo, piano, cine y coctelería.</p>
+<div class="facts">
+<div><b>Madrid, España</b><span>Ubicación</span></div>
+<div><b>Español nativo · Inglés C1</b><span>Idiomas</span></div>
+<div><b>Ingeniería de datos y ciberseguridad</b><span>Intereses técnicos</span></div>
+<div><b>Prácticas en datos</b><span>Lo que busco</span></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.tl{background:var(--band)}
+.gantt{margin-top:36px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px clamp(14px,3vw,28px)}
+.axis,.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center}
+.axis .yrs{position:relative;height:22px;font-size:13px;color:var(--soft)}
+.axis .yrs span{position:absolute;transform:translateX(-50%)}
+.row{padding:12px 0;border-top:1px solid var(--line)}
+.row .t b{display:block;font-size:15px;line-height:1.3}
+.row .t span{font-size:13px;color:var(--soft)}
+.track{position:relative;height:26px}
+.bar{position:absolute;top:3px;height:20px;border-radius:6px;background:var(--slate)}
+.bar.k{background:var(--y);outline:2px solid var(--yi);outline-offset:-2px}
+.bar.pt{width:14px!important;height:14px;top:6px;border-radius:50%;transform:translateX(-7px)}
+.now{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.now::after{content:"hoy";position:absolute;top:-16px;left:4px;font-size:12px;font-weight:700}
+.det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.det article{background:var(--bg);border-radius:16px;padding:22px;border:1px solid var(--line)}
+.det h3{font-size:18px}
+.det p{margin:0 0 .6em;color:var(--soft);font-size:15px}
+.det .when{font-size:13px;font-weight:700;color:var(--ink)}
+@media(max-width:860px){.det{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.axis,.row{grid-template-columns:minmax(0,1fr)}.axis .lbl{display:none}}
+</style>
+<section class="tl" id="trayectoria"><div class="w">
+<h2>Mi trayectoria, de un vistazo</h2>
+<p class="lead">Cada barra es una etapa de mi formación o experiencia, colocada sobre su periodo real. En amarillo, lo que estoy haciendo ahora.</p>
+<div class="gantt" id="gantt" role="img" aria-label="Línea temporal de formación y experiencia 2023–2029"></div>
+<div class="det">
+<article><p class="when">Sep 2023 – Jun 2029</p><h3>Doble Grado · UPM</h3><p>Ingeniería de Sistemas de Datos + Ingeniería de Telecomunicación. Cuatro asignaturas de programación superadas (C++, Python, Java y SQL) y Matrícula de Honor en Álgebra Lineal de primer curso.</p></article>
+<article><p class="when">Mar 2026 – Mar 2027</p><h3>UPMMUN 2026 y 2027</h3><p>Organizador en 2026 y Secretario General en 2027. Coordinación de equipos, patrocinio, logística, comunicación y gestión de delegados.</p></article>
+<article><p class="when">Ago 2026 · Viena</p><h3>EELISA MUN Academy</h3><p>Coorganizador de una iniciativa MUN de la alianza europea EELISA. Contacto con la Embajada de España en Viena y un simposio sobre diplomacia española.</p></article>
+<article><p class="when">Nov 2026 – hoy</p><h3>Instructor · MUN en las Aulas</h3><p>Preparo e imparto sesiones de argumentación, debate y oratoria para estudiantes de secundaria, adaptando cada concepto a su nivel.</p></article>
+<article><p class="when">Temporadas de verano</p><h3>Monitor de tiempo libre</h3><p>Monitor de Tiempo Libre titulado. Superviso y coordino actividades con niños y adolescentes.</p></article>
+<article><p class="when">Voluntariado</p><h3>Centro Juvenil Colegio Claret</h3><p>Voluntario en el centro juvenil del Colegio Claret de Madrid.</p></article>
+</div>
+</div></section>
+
+<style>
+.dgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;margin-top:36px}
+.card{border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.card h3{font-size:20px}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.big b{font-size:clamp(44px,6vw,64px);line-height:1;background:var(--y);color:var(--yi);padding:4px 14px;border-radius:10px}
+.big span{color:var(--soft);font-size:15px;max-width:30ch}
+.sk{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3em;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.sk .tr{position:relative;height:22px;background:var(--band);border-radius:6px}
+.sk .fl{position:absolute;inset:0 auto 0 0;background:var(--slate);border-radius:6px}
+.sk .fl.top{background:var(--y)}
+.sk .c1{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.sk b{text-align:right}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+.prog{height:26px;background:var(--band);border-radius:8px;overflow:hidden;margin:12px 0 6px}
+.prog div{height:100%;background:var(--y)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.grp{margin-top:22px}
+.grp h4{margin:0 0 6px;font-size:14px;color:var(--soft);font-weight:700}
+@media(max-width:860px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="datos"><div class="w">
+<h2>Mi perfil, en datos</h2>
+<p class="lead">Soy ingeniero de datos, así que mi CV también es un conjunto de datos. Aquí lo tienes en gráficos, todo con cifras reales y verificables.</p>
+<div class="dgrid">
+<div class="card">
+<h3>Inglés: nivel C1 certificado</h3>
+<div class="big"><b>185</b><span>puntos en la escala Cambridge English · Certificate in Advanced English (CAE), junio de 2024</span></div>
+<div id="cae"></div>
+<p class="note">La línea vertical marca el umbral de C1 (180). En Listening (203) obtuve una puntuación de nivel C2. Escala mostrada: 160–210.</p>
+</div>
+<div class="card">
+<h3>Avance del Doble Grado</h3>
+<div class="big"><b id="pct">—</b><span>del plan de estudios recorrido (sep 2023 – jun 2029)</span></div>
+<div class="prog"><div id="progbar" style="width:0"></div></div>
+<p class="note">Calculado automáticamente con la fecha de hoy.</p>
+<div class="grp"><h4>Lenguajes</h4><div class="chips"><span>Python</span><span>SQL</span><span>Java</span><span>C++</span></div></div>
+<div class="grp"><h4>Herramientas y fundamentos</h4><div class="chips"><span>Bases de datos</span><span>Fundamentos de redes</span><span>Desarrollo de software</span><span>Excel</span><span>Microsoft Office</span></div></div>
+<div class="grp"><h4>Habilidades transversales</h4><div class="chips"><span>Liderazgo de equipos</span><span>Oratoria y debate</span><span>Comunicación con clientes</span><span>Gestión de patrocinadores</span></div></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.vid{background:var(--ink);color:var(--bg)}
+.vid .lead{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.vid .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.frame{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:3px solid var(--y);display:grid;place-items:center;text-align:center;color:#fff;padding:20px}
+.frame iframe{width:100%;height:100%;border:0}
+.play{width:72px;height:72px;border-radius:50%;background:var(--y);display:grid;place-items:center;margin:0 auto 12px}
+.play::after{content:"";border-left:22px solid var(--yi);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+@media(max-width:860px){.vid .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="vid" id="video"><div class="w">
+<div>
+<h2>Vídeo CV</h2>
+<p class="lead">Unos minutos para conocerme: quién soy, qué me mueve y por qué quiero dedicarme a los datos.</p>
+</div>
+<div class="frame" id="frame"><div><div class="play"></div>Vídeo CV en español<br><small>Se mostrará aquí al añadir el enlace de YouTube</small></div></div>
+</div></section>
+
+<style>
+.posts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;margin-top:32px}
+.post{display:block;text-decoration:none;border:2px solid var(--ink);border-radius:18px;overflow:hidden}
+.post .top{background:var(--y);color:var(--yi);padding:28px;font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.15}
+.post .bd{padding:22px 28px}
+.post .bd p{color:var(--soft);margin:0 0 10px}
+.post .bd b{font-size:15px}
+.post:hover .top,.post:focus-visible .top{text-decoration:underline}
+.soon{border:1.5px dashed var(--line);border-radius:18px;padding:24px;color:var(--soft)}
+.soon h3{color:var(--ink);font-size:18px}
+@media(max-width:860px){.posts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="blog"><div class="w">
+<h2>Blog</h2>
+<p class="lead">Escribo sobre ingeniería de datos tal y como la voy aprendiendo, con ejemplos de mi día a día.</p>
+<div class="posts">
+<a class="post" href="blog/mun-y-pipelines.html">
+<div class="top">Lo que organizar una conferencia de la ONU me enseñó sobre pipelines de datos</div>
+<div class="bd"><p>ETL, orquestación, calidad de datos y dependencias explicados con algo que conozco muy bien: coordinar a cientos de delegados.</p><b>Diciembre 2026 · 6 min de lectura →</b></div>
+</a>
+<div class="soon"><h3>Próximamente</h3><p>Batch frente a streaming: cuándo tiene sentido procesar en tiempo real.</p><p>SQL para quien viene de Python: lo que me habría gustado saber en primero.</p></div>
+</div>
+</div></section>
+
+<style>
+.ct{background:var(--y);color:var(--yi)}
+.ct .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.ct p{max-width:50ch}
+.ways{display:grid;gap:12px}
+.ways a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:0 22px;border-radius:12px;background:var(--yi);color:#fff;text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+.ways a span{font-weight:500;opacity:.75;font-size:14px}
+.ways a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+footer{background:var(--yi);color:#cfd6dc;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:22px}
+footer a{color:#fff}
+@media(max-width:760px){.ct .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ct" id="contacto"><div class="w">
+<div>
+<h2>¿Hablamos?</h2>
+<p>Busco prácticas en ingeniería de datos y proyectos en los que haga falta tanto rigor técnico como saber comunicar. Escríbeme y te respondo pronto.</p>
+</div>
+<div class="ways">
+<a href="mailto:javiisanzzz@gmail.com">javiisanzzz@gmail.com <span>Email</span></a>
+<!-- LINKEDIN: sustituye el href por la URL de tu perfil -->
+<a href="https://www.linkedin.com/in/TU-PERFIL" target="_blank" rel="noopener">LinkedIn <span>Perfil profesional</span></a>
+<a href="cv/Francisco_Javier_Sanz_CV.pdf" target="_blank" rel="noopener">Currículum en PDF <span>Descargar</span></a>
+</div>
+</div></section>
+<footer><div class="w"><span>© 2026 Francisco Javier Sanz Gutiérrez · Madrid</span><span><a href="#inicio">Volver arriba ↑</a></span></div></footer>
+
+<script>
+{
+/* === CONFIGURACIÓN: pega aquí el ID de tu vídeo de YouTube (lo que va después de v= en la URL) === */
+const VIDEO_ID = '';
+
+const start = new Date(2023, 0, 1), end = new Date(2029, 11, 31), today = new Date();
+const pos = d => Math.max(0, Math.min(100, (d - start) / (end - start) * 100));
+
+const rows = [
+  {t:'Doble Grado · UPM', s:'Datos + Telecomunicación', a:[2023,8], b:[2029,5]},
+  {t:'UPMMUN 2026 · 2027', s:'Organizador → Secretario General', a:[2026,2], b:[2027,2]},
+  {t:'EELISA MUN Academy', s:'Coorganizador · Viena', a:[2026,7], b:[2026,7], pt:true},
+  {t:'MUN en las Aulas', s:'Instructor de debate', a:[2026,10], b:null},
+  {t:'Cambridge CAE · C1', s:'Certificado de inglés', a:[2024,5], b:[2024,5], pt:true}
+];
+const yrs = [2023,2024,2025,2026,2027,2028,2029];
+const nowL = pos(today);
+let h = '<div class="axis"><div class="lbl"></div><div class="yrs">' + yrs.map(y => `<span style="left:${pos(new Date(y,6,1))}%">${y}</span>`).join('') + '</div></div>';
+h += rows.map(r => {
+  const a = new Date(r.a[0], r.a[1], 1), b = r.b ? new Date(r.b[0], r.b[1], 28) : today;
+  const L = pos(a), W = Math.max(pos(b) - L, 1.2);
+  const live = a <= today && b >= today;
+  return `<div class="row"><div class="t"><b>${r.t}</b><span>${r.s}</span></div><div class="track"><div class="now" style="left:${nowL}%"></div><div class="bar${live?' k':''}${r.pt?' pt':''}" style="left:${L}%;width:${W}%"></div></div></div>`;
+}).join('');
+document.getElementById('gantt').innerHTML = h;
+
+const cae = [['Reading',185],['Use of English',179],['Writing',180],['Listening',203],['Speaking',176]];
+const sc = v => (v - 160) / 50 * 100;
+document.getElementById('cae').innerHTML = cae.map(([k,v]) =>
+  `<div class="sk"><span>${k}</span><div class="tr"><div class="fl${v>=200?' top':''}" style="width:${sc(v)}%"></div><div class="c1" style="left:${sc(180)}%"></div></div><b>${v}</b></div>`).join('');
+
+const ds = new Date(2023,8,1), de = new Date(2029,5,30);
+const p = Math.round(Math.max(0, Math.min(1, (today - ds) / (de - ds))) * 100);
+document.getElementById('pct').textContent = p + '%';
+document.getElementById('progbar').style.width = p + '%';
+
+if (VIDEO_ID) {
+  const f = document.getElementById('frame');
+  f.style.padding = '0';
+  f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(VIDEO_ID)}" title="Vídeo CV de Francisco Javier Sanz" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+}
+}
+</script>
+</body>
+</html>
