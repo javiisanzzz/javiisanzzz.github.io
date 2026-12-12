@@ -103,7 +103,7 @@ nav .w{display:flex;align-items:center;gap:20px;height:64px}
 .pic{aspect-ratio:4/5;border-radius:20px;background:var(--band);border:2px solid var(--ink);display:grid;place-items:center;position:relative;overflow:hidden}
 .pic span{font-size:clamp(64px,10vw,120px);font-weight:800}
 .pic small{position:absolute;bottom:12px;font-size:13px;color:var(--soft)}
-.pic img{width:100%;height:100%;object-fit:cover}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
 .facts div{border-top:2px solid var(--ink);padding-top:12px}
 .facts b{display:block}
@@ -111,8 +111,7 @@ nav .w{display:flex;align-items:center;gap:20px;height:64px}
 @media(max-width:760px){.about .w{grid-template-columns:minmax(0,1fr)}.pic{max-width:320px}}
 </style>
 <section class="about" id="sobre-mi"><div class="w">
-<!-- FOTO: guarda tu foto como img/foto.jpg y sustituye el contenido de .pic por <img src="img/foto.jpg" alt="Francisco Javier Sanz"> -->
-<div class="pic"><span>FJ</span><small>Aquí irá tu foto</small></div>
+<div class="pic"><img src="img/foto.jpg" alt="Francisco Javier Sanz Gutiérrez con traje, delante de una fila de banderas"></div>
 <div>
 <h2>Sobre mí</h2>
 <p class="lead">Estudio el Doble Grado en Ingeniería de Sistemas de Datos e Ingeniería de Telecomunicación en la Universidad Politécnica de Madrid. Me interesan sobre todo la ingeniería de datos, la ciberseguridad y los puestos técnicos de cara al cliente: entender qué necesita alguien y explicarle con claridad la solución técnica.</p>
@@ -270,8 +269,7 @@ footer a{color:#fff}
 </div>
 <div class="ways">
 <a href="mailto:javiisanzzz@gmail.com">javiisanzzz@gmail.com <span>Email</span></a>
-<!-- LINKEDIN: sustituye el href por la URL de tu perfil -->
-<a href="https://www.linkedin.com/in/TU-PERFIL" target="_blank" rel="noopener">LinkedIn <span>Perfil profesional</span></a>
+<a href="https://www.linkedin.com/in/francisco-javier-sanz-guti%C3%A9rrez/" target="_blank" rel="noopener">LinkedIn <span>Perfil profesional</span></a>
 <a href="cv/Francisco_Javier_Sanz_CV.pdf" target="_blank" rel="noopener">Currículum en PDF <span>Descargar</span></a>
 </div>
 </div></section>
